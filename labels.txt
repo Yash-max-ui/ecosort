@@ -1,4 +1,0 @@
-0 Metal
-1 Organic
-2 Paper
-3 plastic
