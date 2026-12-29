@@ -32,9 +32,16 @@ def load_waste_model():
         class_names = [line.strip() for line in f.readlines()]
 
     return model, class_names
+
+
+# Load the model
+try:
+    model, class_names = load_waste_model()
+
 except Exception as e:
     st.error(f"Error loading model or labels.txt: {e}")
     st.stop()
+ 
 
 # 2. Disposal suggestions for each waste category
 disposal_tips = {
