@@ -2,9 +2,9 @@ import os
 os.environ["TF_USE_LEGACY_KERAS"] = "1"
 
 import streamlit as st
-import tf_keras as keras
-from PIL import Image, ImageOps
 import numpy as np
+from PIL import Image, ImageOps
+
 
 # Page setup
 st.set_page_config(page_title="EcoSort", page_icon="♻️")
@@ -14,7 +14,7 @@ st.write("Upload a photo of a waste item to identify its category and get proper
 # 1. Function to load the model and labels using Legacy Keras (tf_keras)
 @st.cache_resource
 def load_waste_model():
-    model = keras.models.load_model("keras_model.h5", compile=False)
+    model = keras.models.load_model("waste_model.keras", compile=False)
     with open("labels.txt", "r") as f:
         class_names = [line.strip() for line in f.readlines()]
     return model, class_names
