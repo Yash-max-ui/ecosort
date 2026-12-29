@@ -16,13 +16,22 @@ st.write("Upload a photo of a waste item to identify its category and get proper
 # 1. Function to load the model and labels using Legacy Keras (tf_keras)
 @st.cache_resource
 def load_waste_model():
-    model = keras.models.load_model("waste_model.keras", compile=False)
+    model_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "waste_model.keras"
+    )
+
+    if not os.path.exists(model_path):
+        raise FileNotFoundError(
+            f"Model not found. Files available: {os.listdir(os.path.dirname(os.path.abspath(__file__)))}"
+        )
+
+    model = keras.models.load_model(model_path, compile=False)
+
     with open("labels.txt", "r") as f:
         class_names = [line.strip() for line in f.readlines()]
-    return model, class_names
 
-try:
-    model, class_names = load_waste_model()
+    return model, class_names
 except Exception as e:
     st.error(f"Error loading model or labels.txt: {e}")
     st.stop()
